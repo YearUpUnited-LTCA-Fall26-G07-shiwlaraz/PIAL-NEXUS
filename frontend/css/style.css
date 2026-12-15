@@ -1,0 +1,1263 @@
+
+/* =========================================
+   PIAL NEXUS - DEVELOPER COMMAND CENTER
+   Author: Shiwlaraz Das
+   Version: 1.0
+   ========================================= */
+
+
+/* =========================================
+   01. GLOBAL VARIABLES
+   ========================================= */
+
+:root {
+
+    /* Background Colors */
+    --background-primary: #050b18;
+    --background-secondary: #080f20;
+    --background-panel: #0c172c;
+
+    /* Neon Colors */
+    --neon-cyan: #00d9ff;
+    --neon-blue: #2563eb;
+    --neon-purple: #8b5cf6;
+    --neon-green: #00ff9d;
+
+    /* Text Colors */
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Borders */
+    --border-color: rgba(0, 217, 255, 0.20);
+
+    /* Glow Effects */
+    --cyan-glow: 0 0 15px rgba(0, 217, 255, 0.25);
+    --purple-glow: 0 0 15px rgba(139, 92, 246, 0.25);
+
+    /* Typography */
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Rajdhani', sans-serif;
+
+    /* Layout */
+    --header-height: 80px;
+    --sidebar-width: 70px;
+    --footer-height: 40px;
+    --panel-radius: 8px;
+}
+
+
+/* =========================================
+   02. GLOBAL RESET
+   ========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--background-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--neon-cyan);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--neon-purple);
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+button, input, textarea {
+    font-family: var(--font-body);
+}
+
+button {
+    cursor: pointer;
+}
+
+
+/* =========================================
+   03. BACKGROUND DESIGN
+   ========================================= */
+
+body {
+    background-image:
+        radial-gradient(
+            ellipse at top left,
+            rgba(0, 217, 255, 0.08),
+            transparent 50%
+        ),
+        radial-gradient(
+            ellipse at bottom right,
+            rgba(139, 92, 246, 0.08),
+            transparent 50%
+        ),
+        linear-gradient(
+            rgba(0, 217, 255, 0.025) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 217, 255, 0.025) 1px,
+            transparent 1px
+        );
+
+    background-size:
+        100% 100%,
+        100% 100%,
+        40px 40px,
+        40px 40px;
+
+    background-attachment: fixed;
+}
+
+
+/* =========================================
+   04. CUSTOM SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--neon-blue);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--neon-cyan);
+}
+
+
+/* =========================================
+   05. TEXT SELECTION
+   ========================================= */
+
+::selection {
+    background: var(--neon-cyan);
+    color: var(--background-primary);
+}
+
+
+
+/* =========================================
+   06. MAIN DASHBOARD LAYOUT
+   ========================================= */
+
+.dashboard-container {
+    display: grid;
+
+    grid-template-columns:
+        var(--sidebar-width) minmax(0, 1fr);
+
+    grid-template-rows:
+        var(--header-height) 1fr var(--footer-height);
+
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+
+    min-height: 100vh;
+}
+
+.main-dashboard {
+    grid-area: main;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.8fr)
+        minmax(0, 1fr);
+
+    gap: 20px;
+    padding: 25px;
+    align-items: start;
+    min-width: 0;
+}
+
+.left-column,
+.center-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.experience-panel,
+.contact-panel {
+    grid-column: 1 / -1;
+}
+
+
+
+
+
+/* =========================================
+   07. TOP NAVIGATION HEADER
+   ========================================= */
+
+.top-header {
+    grid-area: header;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    padding: 0 30px;
+
+    background: rgba(8, 15, 32, 0.95);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border-color);
+
+    box-shadow: var(--cyan-glow);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+/* Brand */
+
+.brand h1 {
+    font-size: 26px;
+    letter-spacing: 4px;
+    color: var(--neon-cyan);
+
+    text-shadow:
+        0 0 10px rgba(0, 217, 255, 0.6),
+        0 0 25px rgba(0, 217, 255, 0.3);
+}
+
+.brand p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+
+/* Navigation Links */
+
+.top-navigation {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.top-navigation a {
+    position: relative;
+
+    color: var(--text-secondary);
+
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+
+    padding: 10px 0;
+}
+
+.top-navigation a:hover,
+.top-navigation a.active {
+    color: var(--neon-cyan);
+}
+
+.top-navigation a::after {
+    content: "";
+
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--neon-cyan);
+    box-shadow: var(--cyan-glow);
+
+    transition: width 0.3s ease;
+}
+
+.top-navigation a:hover::after,
+.top-navigation a.active::after {
+    width: 100%;
+}
+
+
+/* System Online Status */
+
+.header-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--neon-green);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 9px;
+    height: 9px;
+
+    background: var(--neon-green);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--neon-green);
+
+    animation: status-pulse 2s infinite;
+}
+
+@keyframes status-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 12px var(--neon-green);
+    }
+
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 4px var(--neon-green);
+    }
+}
+
+
+
+
+/* =========================================
+   11. DEVELOPER PROFILE
+   ========================================= */
+
+.profile-panel {
+    text-align: center;
+}
+
+.profile-panel h2 {
+    text-align: left;
+}
+
+
+/* Profile Image */
+
+.profile-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 130px;
+    height: 130px;
+
+    margin: 25px auto;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 217, 255, 0.15),
+        var(--background-secondary)
+    );
+
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 20px rgba(0, 217, 255, 0.3),
+        inset 0 0 20px rgba(0, 217, 255, 0.1);
+}
+
+.profile-image i {
+    font-size: 55px;
+    color: var(--neon-cyan);
+}
+
+
+/* Rotating Outer Ring */
+
+.profile-image::before {
+    content: "";
+
+    position: absolute;
+    inset: -9px;
+
+    border: 1px dashed var(--neon-cyan);
+    border-radius: 50%;
+
+    animation: rotate-ring 25s linear infinite;
+
+    pointer-events: none;
+}
+
+@keyframes rotate-ring {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* Developer Name */
+
+.profile-panel h3 {
+    font-size: 20px;
+    letter-spacing: 1px;
+
+    margin-top: 20px;
+    margin-bottom: 8px;
+
+    color: var(--text-primary);
+}
+
+
+/* Developer Title */
+
+.profile-panel .developer-title {
+    color: var(--neon-cyan);
+
+    font-size: 18px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+
+/* Specialization */
+
+.developer-specialization {
+    font-size: 13px;
+    letter-spacing: 0.5px;
+
+    margin-bottom: 15px;
+}
+
+
+/* Location */
+
+.profile-location {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    font-size: 14px;
+    color: var(--text-secondary);
+
+    margin-bottom: 20px;
+}
+
+.profile-location i {
+    color: var(--neon-purple);
+}
+
+
+/* Profile Description */
+
+.profile-description {
+    font-size: 14px;
+    line-height: 1.8;
+
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+
+/* Social Links */
+
+.social-links {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin-top: 25px;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    font-size: 20px;
+
+    color: var(--neon-cyan);
+    background: rgba(0, 217, 255, 0.05);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--background-primary);
+    background: var(--neon-cyan);
+
+    border-color: var(--neon-cyan);
+
+    box-shadow: 0 0 20px var(--neon-cyan);
+
+    transform: translateY(-4px);
+}
+
+
+
+/* =========================================
+   12. TECHNICAL SKILLS
+   ========================================= */
+
+.skills-panel {
+    padding-bottom: 25px;
+}
+
+.skill {
+    display: grid;
+
+    grid-template-columns: 25px 1fr;
+    align-items: center;
+
+    column-gap: 10px;
+    row-gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+.skill:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Technology Icons */
+
+.skill i {
+    color: var(--neon-cyan);
+
+    font-size: 20px;
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+.skill span {
+    color: var(--text-primary);
+
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.skill:hover i {
+    color: var(--neon-purple);
+
+    transform: scale(1.2);
+
+    text-shadow: var(--purple-glow);
+}
+
+
+/* Progress Bar Background */
+
+.progress-bar {
+    grid-column: 1 / -1;
+
+    position: relative;
+
+    width: 100%;
+    height: 7px;
+
+    background: rgba(148, 163, 184, 0.12);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+
+/* Progress Bar Fill */
+
+.progress {
+    position: relative;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--neon-blue),
+        var(--neon-cyan),
+        var(--neon-purple)
+    );
+
+    border-radius: 10px;
+
+    box-shadow: 0 0 10px var(--neon-cyan);
+
+    transform-origin: left;
+
+    animation: load-progress 1.8s ease-out;
+}
+
+
+/* Individual Skill Levels */
+
+.java-progress {
+    width: 80%;
+}
+
+.linux-progress {
+    width: 90%;
+}
+
+.aws-progress {
+    width: 75%;
+}
+
+.kubernetes-progress {
+    width: 80%;
+}
+
+.mysql-progress {
+    width: 75%;
+}
+
+.docker-progress {
+    width: 70%;
+}
+
+.git-progress {
+    width: 85%;
+}
+
+
+/* Loading Animation */
+
+@keyframes load-progress {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+
+/* Moving Light Effect */
+
+.progress::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.5),
+        transparent
+    );
+
+    animation: progress-shine 3s infinite;
+}
+
+@keyframes progress-shine {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-image::before,
+    .progress,
+    .progress::after {
+        animation: none;
+    }
+}
+
+
+
+
+/* =========================================
+   17. CERTIFICATIONS AND FEATURED PROJECTS
+   ========================================= */
+
+
+/* Certification Cards */
+
+.certification-card {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 15px;
+
+    background: rgba(0, 217, 255, 0.03);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+.certification-card:last-child {
+    margin-bottom: 0;
+}
+
+.certification-card:hover {
+    border-color: var(--neon-cyan);
+
+    box-shadow: var(--cyan-glow);
+
+    transform: translateY(-3px);
+}
+
+
+/* Certification Icons */
+
+.certification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 50px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    background: rgba(0, 217, 255, 0.05);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+.certification-icon i {
+    font-size: 28px;
+    color: var(--neon-cyan);
+}
+
+.certification-icon .fa-redhat {
+    color: #ee0000;
+}
+
+.certification-icon .fa-aws {
+    color: #ff9900;
+}
+
+
+/* Certification Details */
+
+.certification-details {
+    min-width: 0;
+}
+
+.certification-details h3 {
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.certification-details p {
+    font-size: 12px;
+    line-height: 1.5;
+
+    margin-bottom: 8px;
+}
+
+.certified {
+    display: inline-block;
+
+    padding: 3px 10px;
+
+    color: var(--neon-green);
+
+    background: rgba(0, 255, 157, 0.08);
+
+    border: 1px solid rgba(0, 255, 157, 0.25);
+    border-radius: 4px;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* Featured Project Cards */
+
+.project-card {
+    position: relative;
+
+    padding: 18px;
+    margin-bottom: 15px;
+
+    background: rgba(0, 217, 255, 0.03);
+
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--neon-cyan);
+
+    border-radius: 6px;
+
+    transition: all 0.3s ease;
+}
+
+.project-card:last-child {
+    margin-bottom: 0;
+}
+
+.project-card:hover {
+    background: rgba(0, 217, 255, 0.07);
+
+    border-color: var(--neon-purple);
+
+    box-shadow: var(--purple-glow);
+
+    transform: translateX(4px);
+}
+
+.project-card > i {
+    font-size: 24px;
+    color: var(--neon-cyan);
+
+    margin-bottom: 12px;
+}
+
+.project-card h3 {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.project-card p {
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+
+/* Technology Tags */
+
+.technology-tag {
+    display: inline-block;
+
+    padding: 3px 9px;
+    margin: 3px 3px 0 0;
+
+    color: var(--neon-cyan);
+
+    background: rgba(0, 217, 255, 0.08);
+
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.technology-tag:hover {
+    color: var(--neon-purple);
+
+    border-color: var(--neon-purple);
+
+    background: rgba(139, 92, 246, 0.08);
+}
+
+
+
+/* =========================================
+   18. PROFESSIONAL EXPERIENCE
+   ========================================= */
+
+.experience-timeline {
+    position: relative;
+
+    padding-left: 30px;
+
+    border-left: 2px solid var(--border-color);
+
+    margin-left: 10px;
+}
+
+
+/* Individual Experience Item */
+
+.experience-item {
+    position: relative;
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+    background: rgba(0, 217, 255, 0.03);
+
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+}
+
+.experience-item:last-child {
+    margin-bottom: 0;
+}
+
+
+/* Timeline Indicator */
+
+.experience-item::before {
+    content: "";
+
+    position: absolute;
+
+    left: -39px;
+    top: 25px;
+
+    width: 14px;
+    height: 14px;
+
+    background: var(--background-primary);
+
+    border: 2px solid var(--neon-cyan);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--neon-cyan);
+}
+
+
+/* Timeline Connection */
+
+.experience-item::after {
+    content: "";
+
+    position: absolute;
+
+    left: -30px;
+    top: 32px;
+
+    width: 30px;
+    height: 1px;
+
+    background: var(--neon-cyan);
+}
+
+.experience-item:hover {
+    border-color: var(--neon-cyan);
+
+    box-shadow: var(--cyan-glow);
+}
+
+
+/* Experience Typography */
+
+.experience-item h3 {
+    font-size: 18px;
+
+    color: var(--text-primary);
+
+    margin-bottom: 8px;
+}
+
+.experience-item h4 {
+    font-size: 14px;
+
+    color: var(--neon-purple);
+
+    margin-bottom: 10px;
+}
+
+.experience-item p {
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.experience-item p:first-of-type {
+    color: var(--neon-cyan);
+
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   19. CONTACT FORM
+   ========================================= */
+
+.contact-panel > p {
+    margin-bottom: 25px;
+}
+
+#contact-form {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+
+/* Form Groups */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.form-group:nth-child(3),
+.form-group:nth-child(4) {
+    grid-column: 1 / -1;
+}
+
+
+/* Form Labels */
+
+.form-group label {
+    color: var(--neon-cyan);
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* Input Fields */
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    background: var(--background-secondary);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+
+    outline: none;
+
+    font-size: 16px;
+
+    transition: all 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--neon-cyan);
+
+    box-shadow: var(--cyan-glow);
+
+    background: rgba(0, 217, 255, 0.03);
+}
+
+.form-group textarea {
+    min-height: 150px;
+
+    resize: vertical;
+}
+
+
+/* Transmit Message Button */
+
+#contact-form button {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 16px;
+
+    background: linear-gradient(
+        90deg,
+        var(--neon-blue),
+        var(--neon-cyan)
+    );
+
+    color: var(--background-primary);
+
+    border: none;
+    border-radius: 6px;
+
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    transition: all 0.3s ease;
+}
+
+#contact-form button:hover:not(:disabled) {
+    box-shadow: 0 0 25px var(--neon-cyan);
+
+    transform: translateY(-3px);
+}
+
+
+/* Disabled Button */
+
+#contact-form button:disabled {
+    opacity: 0.45;
+
+    cursor: not-allowed;
+}
+
+
+/* Form Status */
+
+#form-status {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+
+/* =========================================
+   20. SYSTEM STATUS BAR
+   ========================================= */
+
+.system-status-bar {
+    grid-area: footer;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 0 25px;
+
+    background: rgba(8, 15, 32, 0.98);
+
+    border-top: 1px solid var(--border-color);
+
+    font-size: 12px;
+
+    position: sticky;
+    bottom: 0;
+
+    z-index: 900;
+}
+
+
+/* Operational Status */
+
+.system-status {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--neon-green);
+
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+}
+
+
+/* System Version */
+
+.system-version {
+    color: var(--neon-cyan);
+
+    font-family: var(--font-heading);
+    font-size: 11px;
+
+    letter-spacing: 1px;
+}
+
+
+/* Copyright */
+
+.copyright {
+    color: var(--text-muted);
+
+    font-size: 12px;
+}
+
+
+/* Live Clock */
+
+.system-clock {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: var(--neon-cyan);
+
+    font-family: var(--font-heading);
+    font-size: 12px;
+
+    letter-spacing: 1px;
+}
+
+#live-clock {
+    font-variant-numeric: tabular-nums;
+}
+
+
